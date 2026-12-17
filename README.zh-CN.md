@@ -8,19 +8,19 @@
 
 ## 安装
 
-在 DSH 中打开 **插件 → 添加插件**，填写 Git 安装地址。将 `OWNER` 和 `REPO` 替换为实际 GitHub 仓库所有者和仓库名。
+在 DSH 中打开 **插件 → 添加插件**，填写以下 Git 安装地址。
 
 ```text
-git+https://github.com/OWNER/REPO.git#v0.1.0
+git+https://github.com/WilisonKing/ChatSnap.git#v0.1.0
 ```
 
 如果希望安装固定的发布提交，将 `COMMIT` 替换为完整的 40 位 Git 提交 SHA。
 
 ```text
-git+https://github.com/OWNER/REPO.git#COMMIT
+git+https://github.com/WilisonKing/ChatSnap.git#COMMIT
 ```
 
-完整提交地址还符合 DSH 的 Git 更新机制要求。使用分支或标签安装时需要手动更新。DSH 也支持普通 GitHub HTTPS 地址和 `github:OWNER/REPO` 简写。通过 Git 安装需要能够访问仓库，仓库中包含可直接加载的构建产物，无需发布到 npm。
+完整提交地址还符合 DSH 的 Git 更新机制要求。使用分支或标签安装时需要手动更新。DSH 也支持普通 GitHub HTTPS 地址和 `github:WilisonKing/ChatSnap` 简写。通过 Git 安装需要能够访问仓库，仓库中包含可直接加载的构建产物，无需发布到 npm。
 
 本地开发时，也可在 **添加插件** 界面填写包含构建产物的项目绝对目录。本插件的 DSH 兼容范围由 `engines.dsh` 声明。
 

@@ -4,6 +4,12 @@
   "description": "Select, copy and export conversation messages from DeepSeek Harness.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WilisonKing/ChatSnap.git"
+  },
+  "homepage": "https://github.com/WilisonKing/ChatSnap#readme",
+  "bugs": { "url": "https://github.com/WilisonKing/ChatSnap/issues" },
   "keywords": ["deepseek-harness", "dsh-plugin", "chat", "share", "clipboard", "export"],
   "engines": {
     "dsh": "^0.3.0-rc.1",

@@ -8,19 +8,19 @@ Version **0.1.0** · DSH **`^0.3.0-rc.1`** · MIT license
 
 ## Installation
 
-Open **Plugins → Add plugin** in DSH and enter a Git address. For a repository published to GitHub, replace `OWNER` and `REPO` with the repository's actual owner and name.
+Open **Plugins → Add plugin** in DSH and enter the Git installation address.
 
 ```text
-git+https://github.com/OWNER/REPO.git#v0.1.0
+git+https://github.com/WilisonKing/ChatSnap.git#v0.1.0
 ```
 
 To pin a specific release commit, replace `COMMIT` with its full 40-character SHA.
 
 ```text
-git+https://github.com/OWNER/REPO.git#COMMIT
+git+https://github.com/WilisonKing/ChatSnap.git#COMMIT
 ```
 
-The complete commit form also makes a Git installation eligible for DSH's Git update mechanism. Branch and tag installations require manual updates. DSH also accepts an ordinary GitHub HTTPS URL or `github:OWNER/REPO`. Git installation requires access to the repository, and the checked-in bundle artifact makes a separate npm publication unnecessary.
+The complete commit form also makes a Git installation eligible for DSH's Git update mechanism. Branch and tag installations require manual updates. DSH also accepts an ordinary GitHub HTTPS URL or `github:WilisonKing/ChatSnap`. Git installation requires access to the repository, and the checked-in bundle artifact makes a separate npm publication unnecessary.
 
 For local development, install the absolute directory that contains the built package, using the same **Add plugin** dialog. Current DSH compatibility is declared in `engines.dsh`.
 
