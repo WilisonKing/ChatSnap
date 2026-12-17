@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ChatSnap",
+    "description": "Select user messages and assistant replies using the share icon in a conversation, then copy a PNG image directly to the clipboard. Also copy plain text, Markdown or formatted text, preview the selection, and download PDF, Word, HTML and JSON. Exports use selected message content and authorized attachments in the browser. Clipboard availability depends on the client."
+  }
+}

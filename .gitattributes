@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.svg text eol=lf
+client.js text eol=lf -whitespace linguist-generated=true
