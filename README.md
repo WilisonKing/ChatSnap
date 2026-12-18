@@ -4,14 +4,26 @@
 
 **ChatSnap** adds quick message sharing to DeepSeek Harness (DSH). Choose individual messages, copy a polished conversation image, and paste it directly into your favorite messaging app.
 
-Version **0.1.0** · DSH **`^0.3.0-rc.1`** · MIT license
+Version **0.1.1** · DSH **`^0.3.0-rc.1`** · MIT license
 
 ## Installation
 
-Open **Plugins → Add plugin** in DSH and enter the Git installation address.
+### Recommended: install by package name
+
+Open **Plugins → Add plugin** in DSH and enter the npm package name. Select the official npm registry or the mainland China mirror, then install and enable ChatSnap.
 
 ```text
-git+https://github.com/WilisonKing/ChatSnap.git#v0.1.0
+dsh-chatsnap
+```
+
+For a fixed version, use `dsh-chatsnap@0.1.1`. Newly published versions can take time to synchronize to mirrors. Select the official npm registry if the version is not available from your mirror yet.
+
+### GitHub and offline installation
+
+Open the same Add plugin dialog and enter the Git address if GitHub is available on your network.
+
+```text
+git+https://github.com/WilisonKing/ChatSnap.git#v0.1.1
 ```
 
 To pin a specific release commit, replace `COMMIT` with its full 40-character SHA.
@@ -20,7 +32,11 @@ To pin a specific release commit, replace `COMMIT` with its full 40-character SH
 git+https://github.com/WilisonKing/ChatSnap.git#COMMIT
 ```
 
-The complete commit form also makes a Git installation eligible for DSH's Git update mechanism. Branch and tag installations require manual updates. DSH also accepts an ordinary GitHub HTTPS URL or `github:WilisonKing/ChatSnap`. Git installation requires access to the repository, and the checked-in bundle artifact makes a separate npm publication unnecessary.
+The complete commit form also makes a Git installation eligible for DSH's Git update mechanism. Branch and tag installations require manual updates. DSH also accepts an ordinary GitHub HTTPS URL or `github:WilisonKing/ChatSnap`.
+
+If GitHub connection checks time out, download the installation archive `dsh-chatsnap-0.1.1.tgz` from [GitHub Releases](https://github.com/WilisonKing/ChatSnap/releases) and enter its absolute local file path in **Add plugin**. The archive contains the prebuilt client and has no runtime package dependencies.
+
+If you installed the original Git-only version `@chatsnap/dsh-chatsnap@0.1.0`, remove that old package before installing `dsh-chatsnap` to avoid installing the same conversation extension twice.
 
 For local development, install the absolute directory that contains the built package, using the same **Add plugin** dialog. Current DSH compatibility is declared in `engines.dsh`.
 
@@ -63,12 +79,12 @@ npm pack --dry-run
 
 `src/` contains readable source modules. `client.js` is the self-contained, generated DSH client artifact. The build uses the host's React runtime and bundles the export dependencies locally. `index.js`, `cordis.patch.yml`, `locale/`, and `icon.svg` form the DSH bundle entry and display resources.
 
-### Publish a Git release
+### Publish a release
 
 1. Create a Git repository with this directory as the package root.
 2. Run the build and checks. Commit the source, `package-lock.json`, generated `client.js`, and generated `THIRD_PARTY_NOTICES.txt`.
-3. Create a Git tag matching the package version, such as `v0.1.0`, and push the commit and tag to your repository.
-4. Share the repository's Git installation address or the full pinned commit address.
+3. Create a Git tag matching the package version, such as `v0.1.1`, and push the commit and tag to your repository.
+4. Run `npm pack` and publish the archive to npm with an authorized maintainer account. Attach the same archive to the matching GitHub Release.
 
 The manifest declares the DSH bundle patch and the client export. The checked-in client artifact has no installation-time build step, and the package has no `prepare` lifecycle script. Keep these files current when releasing a new version. Git installations do not require npm publication.
 

@@ -4,14 +4,26 @@
 
 **ChatSnap** 是 DeepSeek Harness（DSH）的对话分享插件。任意选择需要分享的消息，一键生成精美长图，直接粘贴到微信、QQ、飞书等支持图片的应用中。
 
-版本 **0.1.0** · DSH **`^0.3.0-rc.1`** · MIT 许可证
+版本 **0.1.1** · DSH **`^0.3.0-rc.1`** · MIT 许可证
 
 ## 安装
 
-在 DSH 中打开 **插件 → 添加插件**，填写以下 Git 安装地址。
+### 推荐：通过包名安装
+
+在 DSH 中打开 **插件 → 添加插件**，填写以下 npm 包名。选择官方 npm 源或中国大陆镜像，安装完成后启用 ChatSnap。
 
 ```text
-git+https://github.com/WilisonKing/ChatSnap.git#v0.1.0
+dsh-chatsnap
+```
+
+需要固定版本时，可填写 `dsh-chatsnap@0.1.1`。新版本同步到镜像可能需要一些时间，如果镜像暂未同步，可以先选择官方 npm 源。
+
+### GitHub 与离线安装
+
+GitHub 网络正常时，也可以在同一安装界面填写 Git 地址。
+
+```text
+git+https://github.com/WilisonKing/ChatSnap.git#v0.1.1
 ```
 
 如果希望安装固定的发布提交，将 `COMMIT` 替换为完整的 40 位 Git 提交 SHA。
@@ -20,7 +32,11 @@ git+https://github.com/WilisonKing/ChatSnap.git#v0.1.0
 git+https://github.com/WilisonKing/ChatSnap.git#COMMIT
 ```
 
-完整提交地址还符合 DSH 的 Git 更新机制要求。使用分支或标签安装时需要手动更新。DSH 也支持普通 GitHub HTTPS 地址和 `github:WilisonKing/ChatSnap` 简写。通过 Git 安装需要能够访问仓库，仓库中包含可直接加载的构建产物，无需发布到 npm。
+完整提交地址还符合 DSH 的 Git 更新机制要求。使用分支或标签安装时需要手动更新。DSH 也支持普通 GitHub HTTPS 地址和 `github:WilisonKing/ChatSnap` 简写。
+
+GitHub 连接检查超时时，从 [GitHub Releases](https://github.com/WilisonKing/ChatSnap/releases) 下载 `dsh-chatsnap-0.1.1.tgz` 安装包，将文件的绝对路径填写到 **添加插件** 中即可。安装包已附带编译好的客户端，无运行时 npm 依赖。
+
+如果已安装最初仅通过 Git 发布的 `@chatsnap/dsh-chatsnap@0.1.0`，请先卸载旧包，再安装 `dsh-chatsnap`，以免重复加载同一对话扩展。
 
 本地开发时，也可在 **添加插件** 界面填写包含构建产物的项目绝对目录。本插件的 DSH 兼容范围由 `engines.dsh` 声明。
 
@@ -63,12 +79,12 @@ npm pack --dry-run
 
 `src/` 保存可读的源代码。`client.js` 是构建生成的 DSH 客户端文件，复用 DSH 提供的 React，并将导出依赖打包在本地。`index.js`、`cordis.patch.yml`、`locale/` 和 `icon.svg` 组成 DSH Bundle 入口和展示资源。
 
-### 发布到 Git
+### 发布新版本
 
 1. 创建一个 Git 仓库，项目目录作为仓库和插件包根目录。
 2. 执行构建及检查，将源码、`package-lock.json`、生成的 `client.js` 和 `THIRD_PARTY_NOTICES.txt` 一起提交。
-3. 创建与包版本一致的 Git 标签，例如 `v0.1.0`，并将提交及标签推送到你的仓库。
-4. 对外提供 Git 安装地址，也可以提供固定到完整提交 SHA 的地址。
+3. 创建与包版本一致的 Git 标签，例如 `v0.1.1`，并将提交及标签推送到你的仓库。
+4. 执行 `npm pack`，使用已授权的维护者账号将安装包发布到 npm，同时将同一安装包添加到对应的 GitHub Release。
 
 清单已经声明 DSH Bundle 和客户端入口，仓库内附带构建产物。项目不需要在安装时构建，也没有 `prepare` 生命周期脚本。每次发布新版本时同步更新版本号、构建产物和变更记录。Git 安装无需发布 npm 包。
 

@@ -1,4 +1,4 @@
-ChatSnap 0.1.0 — third-party notices
+ChatSnap 0.1.1 — third-party notices
 This file is generated from the dependencies included in client.js. React is provided by DSH.
 
 @babel/runtime@7.29.20 — MIT

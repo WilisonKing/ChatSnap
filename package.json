@@ -1,6 +1,6 @@
 {
-  "name": "@chatsnap/dsh-chatsnap",
-  "version": "0.1.0",
+  "name": "dsh-chatsnap",
+  "version": "0.1.1",
   "description": "Select, copy and export conversation messages from DeepSeek Harness.",
   "type": "module",
   "license": "MIT",
@@ -10,6 +10,10 @@
   },
   "homepage": "https://github.com/WilisonKing/ChatSnap#readme",
   "bugs": { "url": "https://github.com/WilisonKing/ChatSnap/issues" },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "keywords": ["deepseek-harness", "dsh-plugin", "chat", "share", "clipboard", "export"],
   "engines": {
     "dsh": "^0.3.0-rc.1",

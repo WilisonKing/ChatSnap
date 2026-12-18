@@ -1,3 +1,3 @@
 - insert:
     - id: chatsnap
-      name: '@chatsnap/dsh-chatsnap'
+      name: 'dsh-chatsnap'

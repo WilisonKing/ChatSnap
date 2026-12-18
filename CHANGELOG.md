@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Use the public package name `dsh-chatsnap` for npm registry installation.
+- Add npm, GitHub and offline archive installation instructions in English and Chinese.
+- Keep the DSH 0.3.0-rc.1 compatibility range and prebuilt, dependency-free runtime package.
+
 ## 0.1.0
 
 - Initial ChatSnap bundle for DeepSeek Harness 0.3.0-rc.1.
